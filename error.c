@@ -1,0 +1,32 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   error.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/12/05 14:44:20 by skotera           #+#    #+#             */
+/*   Updated: 2025/12/05 17:36:49 by skotera          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+int	ft_dup_error(t_list *lst)
+{
+	t_list	*tail;
+	t_list	*cur;
+
+	tail = lst->prev;
+	tail->next = NULL;
+	while (lst)
+	{
+		cur = lst->next;
+		while (cur)
+		{
+			if (cur.num == lst.num)
+				return (1);
+			cur = cur->next;
+		}
+		lst = lst->next;
+	}
+	return (0);
+}
