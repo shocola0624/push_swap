@@ -6,9 +6,11 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 14:44:20 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/05 17:36:49 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/07 15:22:04 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "push_swap.h"
 
 int	ft_dup_error(t_list *lst)
 {
@@ -22,7 +24,7 @@ int	ft_dup_error(t_list *lst)
 		cur = lst->next;
 		while (cur)
 		{
-			if (cur.num == lst.num)
+			if (cur->num == lst->num)
 				return (1);
 			cur = cur->next;
 		}

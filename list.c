@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 15:55:29 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/07 13:54:41 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/07 15:22:34 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,10 @@ void	ft_lstadd_back(t_list **lst, int n)
 	t_list	*new;
 	t_list	*tail;
 
-	new = (t_list *)malloc(sizeof(*t_list));
+	new = (t_list *)malloc(sizeof(t_list));
 	if (!new)
 		return (ft_lstclear(lst));
-	new.num = n;
+	new->num = n;
 	if (*lst == NULL)
 	{
 		new->prev = new;
@@ -28,7 +28,7 @@ void	ft_lstadd_back(t_list **lst, int n)
 		*lst = new;
 		return ;
 	}
-	tail = *lst->prev;
+	tail = (*lst)->prev;
 	new->prev = tail;
 	new->next = *lst;
 	tail->next = new;

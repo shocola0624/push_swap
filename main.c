@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 14:34:47 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/07 13:16:02 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/07 15:32:50 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,17 +50,15 @@ t_list	**ft_args2list(int argc, char **argv)
 
 int	ft_append_arg(t_list **a, char *arg)
 {
+	int			neg;
 	long long	n;
 
+	neg = 0;
 	while (*arg)
 	{
 		n = 0;
-		neg = 0;
-		ft_skip_isspace(&arg);
-		if (*arg == '+' || *arg == '-')
-			if (*(arg++) == '-')
-				neg = 1;
-		if (*arg < '\0' || '\0' < *arg < '0' || '9' < *arg)
+		ft_skip_space(&arg, &neg);
+		if (*arg < '\0' || ('\0' < *arg && *arg < '0') || '9' < *arg)
 			return (1);
 		while ('0' <= *arg && *arg <= '9')
 		{
@@ -77,8 +75,12 @@ int	ft_append_arg(t_list **a, char *arg)
 	return (0);
 }
 
-void	ft_skip_isspace(char **arg)
+void	ft_skip_space(char **arg, int *neg)
 {
-	while (*arg == ' ' || (9 <= *arg && *arg <= 13))
+	*neg = 0;
+	while (**arg == ' ' || (9 <= **arg && **arg <= 13))
 		(*arg)++;
+	if (**arg == '+' || **arg == '-')
+		if (*((*arg)++) == '-')
+			*neg = 1;
 }

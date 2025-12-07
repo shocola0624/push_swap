@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 15:04:09 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/07 14:13:31 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/07 15:30:50 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,11 +31,12 @@ typedef struct s_list
 // main
 t_list	**ft_args2list(int argc, char **argv);
 int		ft_append_arg(t_list **a, char *arg);
-void	ft_skip_isspace(char **arg);
+void	ft_skip_space(char **arg, int *neg);
 
 // list
 void	ft_lstadd_back(t_list **lst, int n);
 void	ft_lstadd_front(t_list **lst, int n);
+int		ft_lstextract(t_list **lst);
 void	ft_lstclear(t_list **lst);
 
 // error

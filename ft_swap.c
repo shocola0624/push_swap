@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 13:28:09 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/07 15:09:16 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/07 15:20:20 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ void	ft_swap(t_list **lst)
 	if (lst == NULL || *lst == NULL || (*lst)->next == *lst)
 		return ;
 	head = (*lst)->next;
-	(*lst->next) = head->next;
+	(*lst)->next = head->next;
 	head->prev = (*lst)->prev;
 	(*lst)->prev = head;
 	head->next = *lst;
