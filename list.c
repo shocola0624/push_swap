@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 15:55:29 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/07 15:22:34 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/07 16:08:40 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ void	ft_lstadd_back(t_list **lst, int n)
 void	ft_lstadd_front(t_list **lst, int n)
 {
 	ft_lstadd_back(lst, n);
-	if (lst == NULL)
+	if (*lst == NULL)
 		return ;
 	*lst = (*lst)->prev;
 }
