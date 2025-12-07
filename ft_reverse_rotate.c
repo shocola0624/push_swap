@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 14:14:35 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/07 14:17:55 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/07 15:08:55 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,5 +34,5 @@ void	ft_rrr(t_list **a, t_list **b)
 	if (!(a == NULL || *a == NULL))
 		*a = (*a)->prev;
 	if (!(b == NULL || *b == NULL))
-		*b  = (*b)->prev;
+		*b = (*b)->prev;
 }
