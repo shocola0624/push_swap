@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 14:34:47 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/05 17:36:41 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/07 13:16:02 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,11 +45,6 @@ t_list	**ft_args2list(int argc, char **argv)
 	}
 	if (*a == NULL)
 		return (NULL);
-	tail = *a;
-	while (tail)
-		tail = tail->next;
-	tail->next = a;
-	a->prev = tail;
 	return (a);
 }
 
@@ -61,12 +56,11 @@ int	ft_append_arg(t_list **a, char *arg)
 	{
 		n = 0;
 		neg = 0;
-		while (*arg == ' ')
-			arg++;
+		ft_skip_isspace(&arg);
 		if (*arg == '+' || *arg == '-')
 			if (*(arg++) == '-')
 				neg = 1;
-		if (*arg < 0 || 0 < *arg < '0' || '9' < *arg)
+		if (*arg < '\0' || '\0' < *arg < '0' || '9' < *arg)
 			return (1);
 		while ('0' <= *arg && *arg <= '9')
 		{
@@ -77,6 +71,14 @@ int	ft_append_arg(t_list **a, char *arg)
 		if (neg)
 			n *= -1;
 		ft_lstadd_back(a, n);
+		if (!*a)
+			return (1);
 	}
 	return (0);
+}
+
+void	ft_skip_isspace(char **arg)
+{
+	while (*arg == ' ' || (9 <= *arg && *arg <= 13))
+		(*arg)++;
 }

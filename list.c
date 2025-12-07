@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 15:55:29 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/05 17:33:45 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/07 13:54:41 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,20 +19,50 @@ void	ft_lstadd_back(t_list **lst, int n)
 
 	new = (t_list *)malloc(sizeof(*t_list));
 	if (!new)
-		return ;
+		return (ft_lstclear(lst));
 	new.num = n;
-	new->next = NULL;
 	if (*lst == NULL)
 	{
-		new->prev = NULL;
+		new->prev = new;
+		new->next = new;
 		*lst = new;
 		return ;
 	}
-	tail = *lst;
-	while (tail->next)
-		tail = tail->next;
+	tail = *lst->prev;
 	new->prev = tail;
+	new->next = *lst;
 	tail->next = new;
+}
+
+void	ft_lstadd_front(t_list **lst, int n)
+{
+	ft_lstadd_back(lst, n);
+	if (lst == NULL)
+		return ;
+	*lst = (*lst)->prev;
+}
+
+int	ft_lstextract(t_list **lst)
+{
+	int		target;
+	t_list	*tail;
+	t_list	*head;
+
+	if (*lst == (*lst)->next)
+	{
+		target = (*lst)->num;
+		free(*lst);
+		*lst = NULL;
+		return (target);
+	}
+	target = (*lst)->num;
+	head = (*lst)->next;
+	tail = (*lst)->prev;
+	free(*lst);
+	*lst = head;
+	tail->next = head;
+	head->prev = tail;
+	return (target);
 }
 
 void	ft_lstclear(t_list **lst)
@@ -53,4 +83,5 @@ void	ft_lstclear(t_list **lst)
 		free(cur);
 		cur = next;
 	}
+	*lst = NULL;
 }
