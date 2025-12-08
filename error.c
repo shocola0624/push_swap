@@ -6,13 +6,13 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 14:44:20 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/07 15:22:04 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/08 11:43:07 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ft_dup_error(t_list *lst)
+bool	ft_dup_error(t_list *lst)
 {
 	t_list	*tail;
 	t_list	*cur;

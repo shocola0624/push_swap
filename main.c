@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 14:34:47 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/07 15:32:50 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/08 11:43:40 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ int	main(int argc, char **argv)
 t_list	**ft_args2list(int argc, char **argv)
 {
 	int		i;
-	int		err;
+	bool	err;
 	t_list	**a;
 	t_list	*tail;
 
@@ -48,7 +48,7 @@ t_list	**ft_args2list(int argc, char **argv)
 	return (a);
 }
 
-int	ft_append_arg(t_list **a, char *arg)
+bool	ft_append_arg(t_list **a, char *arg)
 {
 	int			neg;
 	long long	n;

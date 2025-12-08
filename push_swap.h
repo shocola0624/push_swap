@@ -6,16 +6,17 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 15:04:09 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/07 15:30:50 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/08 11:43:53 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include <limits.h> // INT_MAX
-# include <unistd.h> // read write
-# include <stdlib.h> // malloc free exit
+# include <stdbool.h> // bool
+# include <limits.h> //  INT_MAX
+# include <unistd.h> //  read write
+# include <stdlib.h> //  malloc free exit
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 1
@@ -30,7 +31,7 @@ typedef struct s_list
 
 // main
 t_list	**ft_args2list(int argc, char **argv);
-int		ft_append_arg(t_list **a, char *arg);
+bool	ft_append_arg(t_list **a, char *arg);
 void	ft_skip_space(char **arg, int *neg);
 
 // list
@@ -40,7 +41,7 @@ int		ft_lstextract(t_list **lst);
 void	ft_lstclear(t_list **lst);
 
 // error
-int		ft_dup_error(t_list *lst);
+bool	ft_dup_error(t_list *lst);
 
 // swap
 void	ft_sa(t_list **a);
