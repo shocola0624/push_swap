@@ -6,35 +6,35 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/09 09:50:39 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/09 10:43:14 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/09 16:39:26 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-bool	ft_rank_values(t_list **lst)
+bool	ft_rank_values(t_list **lst, t_list *min, int rank_min)
 {
-	int		rank_min; // doesn't need
-	t_list	*min;
 	t_list	*cur;
 
-	rank_min = 0; // doesn't need
-	min = *lst;
-	while (true) // → rec func might be better
+	cur = *lst;
+	if (cur == cur->next)
 	{
-		cur = *lst;
-		while (cur != *lst) // doesn't work
-		{
-			if (cur != min && cur->num == min->num)
-				return (1);
-			else if ((min->rank != 0 && cur->rank == 0)
-				|| (cur->rank != 0 && cur->num < min->num))
-				min = cur;
-			cur = cur->next;
-		}
-		if (min->rank != 0)
-			break ;
-		min->rank = ++rank_min;
+		cur->rank = 1;
+		return (0);
 	}
-	return (0);
+	while (true)
+	{
+		if (cur != min && cur->num == min->num)
+			return (1);
+		else if ((min->rank != 0 && cur->rank == 0)
+			|| (cur->rank != 0 && cur->num < min->num))
+			min = cur;
+		cur = cur->next;
+		if (cur == *lst)
+			break ;
+	}
+	if (min->rank != 0)
+		return (0);
+	min->rank = ++rank_min;
+	return (ft_rank_values(lst, min, rank_min));
 }

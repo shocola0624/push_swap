@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 14:34:47 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/09 10:35:53 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/09 16:39:55 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int	main(int argc, char **argv)
 		return (0);
 	a = ft_args2list(argc, argv);
 	if (a)
-		dup_err = ft_rank_values(a);
+		dup_err = ft_rank_values(a, *a, 0);
 	if (a == NULL || dup_err)
 	{
 		ft_lstclear(a);

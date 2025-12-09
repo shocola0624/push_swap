@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 15:04:09 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/09 09:53:36 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/09 16:41:52 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,8 +41,8 @@ void	ft_lstadd_front(t_list **lst, t_list *new);
 t_list	*ft_lstextract(t_list **lst);
 void	ft_lstclear(t_list **lst);
 
-// error
-bool	ft_dup_error(t_list *lst);
+// rank
+bool	ft_rank_values(t_list **lst, t_list *min, int rank_min);
 
 // swap
 void	ft_sa(t_list **a);
