@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 15:04:09 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/09 16:49:33 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/09 18:43:51 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,12 +21,13 @@
 typedef struct s_list
 {
 	int				num;
-	int				rank;
+	unsigned int	rank;
+	bool			lis;
 	struct s_list	*prev;
 	struct s_list	*next;
 }	t_list;
 
-// main
+// make list
 t_list	**ft_args2list(int argc, char **argv);
 bool	ft_append_arg(t_list **a, char *arg);
 void	ft_skip_space(char **arg, int *neg);
@@ -36,6 +37,7 @@ void	ft_lstadd_back(t_list **lst, int n);
 void	ft_lstadd_front(t_list **lst, t_list *new);
 t_list	*ft_lstextract(t_list **lst);
 void	ft_lstclear(t_list **lst);
+int		ft_lstsize(t_list **lst);
 
 // rank
 bool	ft_rank_values(t_list **lst, t_list *min, int rank_min);
@@ -54,5 +56,19 @@ void	ft_pb(t_list **a, t_list **b);
 void	ft_ra(t_list **a);
 void	ft_rb(t_list **b);
 void	ft_rr(t_list **a, t_list **b);
+
+// reverse rotate
+void	ft_rra(t_list **a);
+void	ft_rrb(t_list **b);
+void	ft_rrr(t_list **a, t_list **b);
+
+// sort
+void	ft_push_swap(t_list **a, t_list **b);
+void	ft_sort_short(t_list **a, int size);
+void	ft_sort_long(t_list **a, t_list **b);
+
+// sort short
+void	ft_sort_two(t_list **a);
+void	ft_sort_three(t_list **a);
 
 #endif

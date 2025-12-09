@@ -6,9 +6,33 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 18:25:51 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/07 18:26:03 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/09 18:45:12 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.c"
+#include "push_swap.h"
 
+void	ft_push_swap(t_list **a, t_list **b)
+{
+	int	size;
+
+	size = ft_lstsize(a);
+	if (size <= 3)
+		return (ft_sort_short(a, size));
+	(ft_sort_long(a, b));
+}
+
+void	ft_sort_short(t_list **a, int size)
+{
+	if (size == 1)
+		return ;
+	if (size == 2)
+		return (ft_sort_two(a));
+	if (size == 3)
+		return (ft_sort_three(a));
+}
+
+void	ft_sort_long(t_list **a, t_list **b)
+{
+	//
+}
