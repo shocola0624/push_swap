@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 15:04:09 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/08 11:43:53 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/09 09:53:36 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@
 typedef struct s_list
 {
 	int				num;
+	int				rank;
 	struct s_list	*prev;
 	struct s_list	*next;
 }	t_list;
@@ -36,8 +37,8 @@ void	ft_skip_space(char **arg, int *neg);
 
 // list
 void	ft_lstadd_back(t_list **lst, int n);
-void	ft_lstadd_front(t_list **lst, int n);
-int		ft_lstextract(t_list **lst);
+void	ft_lstadd_front(t_list **lst, t_list *new);
+t_list	*ft_lstextract(t_list **lst);
 void	ft_lstclear(t_list **lst);
 
 // error

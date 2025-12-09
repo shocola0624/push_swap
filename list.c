@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 15:55:29 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/07 16:08:40 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/09 09:46:39 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@ void	ft_lstadd_back(t_list **lst, int n)
 	if (!new)
 		return (ft_lstclear(lst));
 	new->num = n;
+	new->rank = 0;
 	if (*lst == NULL)
 	{
 		new->prev = new;
@@ -34,31 +35,37 @@ void	ft_lstadd_back(t_list **lst, int n)
 	tail->next = new;
 }
 
-void	ft_lstadd_front(t_list **lst, int n)
+void	ft_lstadd_front(t_list **lst, t_list *new)
 {
-	ft_lstadd_back(lst, n);
+	t_list	*tail;
+
 	if (*lst == NULL)
+	{
+		*lst = new;
 		return ;
-	*lst = (*lst)->prev;
+	}
+	tail = (*lst)->prev;
+	new->prev = tail;
+	new->next = *lst;
+	tail->next = new;
+	*lst = new;
 }
 
-int	ft_lstextract(t_list **lst)
+t_list	*ft_lstextract(t_list **lst)
 {
-	int		target;
+	t_list	*target;
 	t_list	*tail;
 	t_list	*head;
 
 	if (*lst == (*lst)->next)
 	{
-		target = (*lst)->num;
-		free(*lst);
+		target = *lst;
 		*lst = NULL;
 		return (target);
 	}
-	target = (*lst)->num;
+	target = *lst;
 	head = (*lst)->next;
 	tail = (*lst)->prev;
-	free(*lst);
 	*lst = head;
 	tail->next = head;
 	head->prev = tail;
