@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 15:04:09 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/09 18:43:51 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/09 19:03:10 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ typedef struct s_list
 }	t_list;
 
 // make list
-t_list	**ft_args2list(int argc, char **argv);
+t_list	*ft_args2list(int argc, char **argv);
 bool	ft_append_arg(t_list **a, char *arg);
 void	ft_skip_space(char **arg, int *neg);
 

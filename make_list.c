@@ -6,28 +6,28 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/09 18:05:31 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/09 18:49:16 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/09 19:05:24 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-t_list	**ft_args2list(int argc, char **argv)
+t_list	*ft_args2list(int argc, char **argv)
 {
 	int		i;
 	bool	err;
-	t_list	**a;
+	t_list	*a;
 
 	i = 1;
-	*a = NULL;
+	a = NULL;
 	while (i < argc)
 	{
-		err = ft_append_arg(a, argv[i]);
+		err = ft_append_arg(&a, argv[i]);
 		if (err)
-			return (ft_lstclear(a), NULL);
+			return (ft_lstclear(&a), NULL);
 		i++;
 	}
-	if (*a == NULL)
+	if (a == NULL)
 		return (NULL);
 	return (a);
 }

@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/09 09:50:39 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/09 17:05:40 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/09 19:12:17 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ bool	ft_rank_values(t_list **lst, t_list *min, int rank_min)
 		if (cur != min && cur->num == min->num)
 			return (1);
 		else if ((min->rank != -1 && cur->rank == -1)
-			|| (cur->rank != -1 && cur->num < min->num))
+			|| (cur->rank == -1 && cur->num < min->num))
 			min = cur;
 		cur = cur->next;
 		if (cur == *lst)

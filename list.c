@@ -34,6 +34,7 @@ void	ft_lstadd_back(t_list **lst, int n)
 	new->prev = tail;
 	new->next = *lst;
 	tail->next = new;
+	(*lst)->prev = new;
 }
 
 void	ft_lstadd_front(t_list **lst, t_list *new)
@@ -49,6 +50,7 @@ void	ft_lstadd_front(t_list **lst, t_list *new)
 	new->prev = tail;
 	new->next = *lst;
 	tail->next = new;
+	(*lst)->prev = new;
 	*lst = new;
 }
 
