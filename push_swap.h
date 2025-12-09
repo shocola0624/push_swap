@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 15:04:09 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/09 16:41:52 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/09 16:49:33 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,12 +15,8 @@
 
 # include <stdbool.h> // bool
 # include <limits.h> //  INT_MAX
-# include <unistd.h> //  read write
+# include <unistd.h> //  write
 # include <stdlib.h> //  malloc free exit
-
-# ifndef BUFFER_SIZE
-#  define BUFFER_SIZE 1
-# endif
 
 typedef struct s_list
 {
