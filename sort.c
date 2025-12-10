@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 18:25:51 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/09 18:45:12 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/10 13:01:01 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ void	ft_push_swap(t_list **a, t_list **b)
 	size = ft_lstsize(a);
 	if (size <= 3)
 		return (ft_sort_short(a, size));
-	(ft_sort_long(a, b));
+	return (ft_sort_long(a, b));
 }
 
 void	ft_sort_short(t_list **a, int size)
