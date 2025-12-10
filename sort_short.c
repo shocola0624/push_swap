@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/09 18:12:04 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/10 13:14:35 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/10 15:07:33 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,12 @@
 
 void	ft_sort_two(t_list **a)
 {
-	t_list	*fst;
+	t_list	*head;
 	t_list	*next;
 
-	fst = *a;
+	head = *a;
 	next = (*a)->next;
-	if (fst->rank > next->rank)
+	if (head->rank > next->rank)
 		write (1, "sa\n", 3);
 }
 
@@ -40,6 +40,6 @@ void	ft_sort_three(t_list **a)
 		return (ft_rra(a));
 	if (lst1->rank == 2 && lst2->rank == 0)
 		return (ft_ra(a));
-	// if (lst1->rank == 2 && lst2->rank == 1)
+	if (lst1->rank == 2 && lst2->rank == 1)
 		return (ft_sa(a), ft_rra(a));
 }

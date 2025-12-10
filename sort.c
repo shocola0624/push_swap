@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 18:25:51 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/10 13:01:01 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/10 15:44:16 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,5 +34,11 @@ void	ft_sort_short(t_list **a, int size)
 
 void	ft_sort_long(t_list **a, t_list **b)
 {
-	//
+	int	revs;
+
+	revs = ft_count_revs(*a);
+	if (revs == 1)
+		return ;
+	if (revs == 2)
+		return (ft_rotate_sorted(a));
 }
