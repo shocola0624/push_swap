@@ -6,11 +6,11 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/10 15:39:21 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/10 15:44:20 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/10 16:48:39 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.c"
+#include "push_swap.h"
 
 int	ft_count_revs(t_list *lst)
 {
