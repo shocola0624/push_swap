@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 15:04:09 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/10 16:48:03 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/13 13:30:33 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ typedef struct s_list
 	struct s_list	*next;
 }	t_list;
 
-// make list
+// make list a
 t_list	*ft_args2list(int argc, char **argv);
 bool	ft_append_arg(t_list **a, char *arg);
 void	ft_skip_space(char **arg, int *neg);
@@ -71,12 +71,12 @@ void	ft_sort_long(t_list **a, t_list **b);
 void	ft_sort_two(t_list **a);
 void	ft_sort_three(t_list **a);
 
-// sort check
+// sort count revs
 int	ft_count_revs(t_list *lst);
 
 //sort lis
 
-// sorted
+// rotate sorted
 void	ft_rotate_sorted(t_list **lst);
 void	ft_ra_n(t_list **lst, int n);
 void	ft_rra_n(t_list **lst, int n);
