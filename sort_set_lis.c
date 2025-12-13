@@ -1,0 +1,100 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   sort_set_lis.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/12/13 15:02:41 by skotera           #+#    #+#             */
+/*   Updated: 2025/12/13 17:40:30 by skotera          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "push_swap.h"
+
+int	ft_set_lis(t_list *lst, int size)
+{
+	while (!ft_is_rev(lst->prev))
+		lst = lst->prev;
+	return (ft_lis_len(lst, size));
+}
+
+int	ft_lis_len(t_list *lst, int size)
+{
+	int		len;
+	int		max_len;
+	int		max_rank;
+	t_list	*cur;
+
+	max_len = 0;
+	cur = lst;
+	while (cur)
+	{
+		len = ft_ascending_len(cur);
+		if (max_len < len)
+		{
+			max_len = len;
+			max_rank = cur->rank;
+		}
+		cur = ft_lst_proceed(cur, ft_max(len, 1));
+		if (max_len > size / 2)
+			break ;
+		while (ft_is_rev(cur))
+			cur = cur->next;
+		if (cur == lst)
+			break ;
+	}
+	return (ft_lst_lis(&lst, max_rank, (size - 1)), max_len);
+}
+
+int	ft_ascending_len(t_list *lst)
+{
+	int		len;
+	t_list	*cur;
+
+	len = 1;
+	cur = lst;
+	while (cur)
+	{
+		if (ft_is_rev(cur) && !ft_is_swapped(cur))
+			break ;
+		cur = cur->next;
+		len++;
+	}
+	return (len);
+}
+
+bool	ft_is_swapped(t_list *lst2)
+{
+	t_list	*lst1;
+	t_list	*lst3;
+	t_list	*lst4;
+
+	lst1 = lst2->prev;
+	lst3 = lst2->next;
+	lst4 = lst3->next;
+	if (!ft_is_rev(lst2))
+		return (0);
+	if (lst1->rank < lst3->rank && lst2->rank < lst4->rank)
+		return (1);
+	return (0);
+}
+
+void	ft_lst_lis(t_list **lst, int lis_min, int rank_max)
+{
+	int		lis_max;
+	t_list	*cur;
+
+	cur = *lst;
+	while (cur->rank != lis_min)
+		cur = cur->next;
+	while (!ft_is_rev(cur) || ft_is_swapped(cur))
+	{
+		cur->lis = 1;
+		cur = cur->next;
+	}
+	cur->lis = 1;
+	lis_max = cur->rank;
+	ft_lst_lis_over(&cur, lis_max, rank_max);
+	ft_lst_lis_below(&((*lst)->prev), lis_min);
+}

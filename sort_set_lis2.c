@@ -1,0 +1,58 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   sort_set_lis2.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/12/13 17:07:09 by skotera           #+#    #+#             */
+/*   Updated: 2025/12/13 17:41:03 by skotera          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "push_swap.h"
+
+void	ft_lst_lis_over(t_list **lst, int lis_max, int rank_max)
+{
+	t_list	*cur;
+	t_list	*next;
+
+	cur = *lst;
+	while (lis_max != rank_max)
+	{
+		cur = cur->next;
+		if (cur->rank > lis_max)
+		{
+			cur->lis = 1;
+			next = cur->next;
+			if (lis_max < next->rank && next->rank < cur->rank)
+				next->lis = 1;
+			lis_max = cur->rank;
+		}
+	}
+}
+
+void	ft_lst_lis_below(t_list **lst, int lis_min)
+{
+	t_list	*cur;
+	t_list	*prev;
+
+	cur = *lst;
+	while (!cur->lis)
+	{
+		if (cur->rank < lis_min)
+		{
+			cur->lis = 1;
+			prev = cur->prev;
+			if (cur->rank < prev->rank && prev->rank < lis_min)
+			{
+				prev->lis = 1;
+				lis_min = cur->rank;
+				cur = prev->prev;
+				continue ;
+			}
+			lis_min = cur->rank;
+		}
+		cur = cur->prev;
+	}
+}
