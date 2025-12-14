@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 15:55:29 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/10 12:26:15 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/14 20:29:15 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ void	ft_lstadd_back(t_list **lst, int n)
 	new->num = n;
 	new->rank = -1;
 	new->lis = 0;
+	new->rank_max = 0;
 	if (*lst == NULL)
 	{
 		new->prev = new;
@@ -43,6 +44,8 @@ void	ft_lstadd_front(t_list **lst, t_list *new)
 
 	if (*lst == NULL)
 	{
+		new->next = new;
+		new->prev = new;
 		*lst = new;
 		return ;
 	}

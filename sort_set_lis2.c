@@ -6,13 +6,13 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 17:07:09 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/13 17:41:03 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/14 18:40:47 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	ft_lst_lis_over(t_list **lst, int lis_max, int rank_max)
+void	ft_mark_lis_over(t_list **lst, int lis_max, int rank_max)
 {
 	t_list	*cur;
 	t_list	*next;
@@ -32,7 +32,7 @@ void	ft_lst_lis_over(t_list **lst, int lis_max, int rank_max)
 	}
 }
 
-void	ft_lst_lis_below(t_list **lst, int lis_min)
+void	ft_mark_lis_below(t_list **lst, int lis_min)
 {
 	t_list	*cur;
 	t_list	*prev;

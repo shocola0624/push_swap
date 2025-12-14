@@ -6,20 +6,34 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 15:02:41 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/13 17:40:30 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/14 20:11:47 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ft_set_lis(t_list *lst, int size)
+int	ft_lis_len(t_list *lst, int size)
 {
+	int		lis_len;
+	t_list	*cur;
+
+	lis_len = 0;
 	while (!ft_is_rev(lst->prev))
 		lst = lst->prev;
-	return (ft_lis_len(lst, size));
+	ft_set_lis(lst, size);
+	cur = lst;
+	while (true)
+	{
+		if (cur->lis)
+			lis_len++;
+		cur = cur->next;
+		if (cur == lst)
+			break ;
+	}
+	return (lis_len);
 }
 
-int	ft_lis_len(t_list *lst, int size)
+void	ft_set_lis(t_list *lst, int size)
 {
 	int		len;
 	int		max_len;
@@ -44,7 +58,7 @@ int	ft_lis_len(t_list *lst, int size)
 		if (cur == lst)
 			break ;
 	}
-	return (ft_lst_lis(&lst, max_rank, (size - 1)), max_len);
+	ft_mark_lis(&lst, max_rank, (size - 1));
 }
 
 int	ft_ascending_len(t_list *lst)
@@ -80,7 +94,7 @@ bool	ft_is_swapped(t_list *lst2)
 	return (0);
 }
 
-void	ft_lst_lis(t_list **lst, int lis_min, int rank_max)
+void	ft_mark_lis(t_list **lst, int lis_min, int rank_max)
 {
 	int		lis_max;
 	t_list	*cur;
@@ -95,6 +109,6 @@ void	ft_lst_lis(t_list **lst, int lis_min, int rank_max)
 	}
 	cur->lis = 1;
 	lis_max = cur->rank;
-	ft_lst_lis_over(&cur, lis_max, rank_max);
-	ft_lst_lis_below(&((*lst)->prev), lis_min);
+	ft_mark_lis_over(&cur, lis_max, rank_max);
+	ft_mark_lis_below(&((*lst)->prev), lis_min);
 }

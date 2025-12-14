@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/09 09:50:39 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/09 19:12:17 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/14 19:30:29 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,4 +37,20 @@ bool	ft_rank_values(t_list **lst, t_list *min, int rank_min)
 		return (0);
 	min->rank = ++rank_min;
 	return (ft_rank_values(lst, min, rank_min));
+}
+
+void	ft_mark_rank_max(t_list **lst, int rank_max)
+{
+	t_list	*cur;
+
+	cur = *lst;
+	while (cur)
+	{
+		if (cur->rank == rank_max)
+		{
+			cur->rank_max = 1;
+			return ;
+		}
+		cur = cur->next;
+	}
 }
