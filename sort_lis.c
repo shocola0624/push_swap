@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/10 15:08:31 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/14 20:23:11 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/17 12:46:15 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ void	print_lis(t_list *lst)
 	cur = lst;
 	while (cur)
 	{
-		printf("%d ", cur->lis);
+		printf("%d ", cur->rank);
 		cur = cur->next;
 		if (cur == lst)
 			break ;

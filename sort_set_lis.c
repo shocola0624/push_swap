@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 15:02:41 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/14 20:11:47 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/17 12:42:34 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ void	ft_set_lis(t_list *lst, int size)
 	cur = lst;
 	while (cur)
 	{
-		len = ft_ascending_len(cur);
+		len = ft_ascending_len(cur, (size - 1));
 		if (max_len < len)
 		{
 			max_len = len;
@@ -53,7 +53,7 @@ void	ft_set_lis(t_list *lst, int size)
 		cur = ft_lst_proceed(cur, ft_max(len, 1));
 		if (max_len > size / 2)
 			break ;
-		while (ft_is_rev(cur))
+		while (ft_is_rev(cur) && cur != lst)
 			cur = cur->next;
 		if (cur == lst)
 			break ;
@@ -61,7 +61,7 @@ void	ft_set_lis(t_list *lst, int size)
 	ft_mark_lis(&lst, max_rank, (size - 1));
 }
 
-int	ft_ascending_len(t_list *lst)
+int	ft_ascending_len(t_list *lst, int rank_max)
 {
 	int		len;
 	t_list	*cur;
@@ -75,6 +75,8 @@ int	ft_ascending_len(t_list *lst)
 		cur = cur->next;
 		len++;
 	}
+	// len += ft_count_lis_over(cur, cur->rank, rank_max);
+	// len += ft_count_lis_below(lst->prev, lst->rank);
 	return (len);
 }
 

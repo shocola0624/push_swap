@@ -6,13 +6,13 @@
 #    By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/13 12:36:10 by skotera           #+#    #+#              #
-#    Updated: 2025/12/14 20:04:34 by skotera          ###   ########.fr        #
+#    Updated: 2025/12/15 11:19:46 by skotera          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = push_swap
 CC = cc
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS =
 RM = rm -f
 
 SRCS = ft_push.c ft_rank_values.c ft_reverse_rotate.c ft_reverse_rotate_n.c \

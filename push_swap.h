@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 15:04:09 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/14 20:05:39 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/15 10:09:54 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,11 +101,13 @@ bool	ft_is_swapped_lis(t_list *lst);
 // sort set lis
 int		ft_lis_len(t_list *lst, int size);
 void	ft_set_lis(t_list *lst, int size);
-int		ft_ascending_len(t_list *lst);
+int		ft_ascending_len(t_list *lst, int rank_max);
 bool	ft_is_swapped(t_list *lst2);
 void	ft_mark_lis(t_list **lst, int lis_min, int rank_max);
 void	ft_mark_lis_over(t_list **lst, int lis_max, int rank_max);
 void	ft_mark_lis_below(t_list **lst, int lis_min);
+int		ft_count_lis_over(t_list *lst, int lis_max, int rank_max);
+int		ft_count_lis_below(t_list *lst, int lis_min);
 
 // sort put non lis
 void	ft_put_non_lis(t_list **a, t_list **b, int non_lis);

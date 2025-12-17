@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 17:07:09 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/14 18:40:47 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/15 11:37:38 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,4 +55,55 @@ void	ft_mark_lis_below(t_list **lst, int lis_min)
 		}
 		cur = cur->prev;
 	}
+}
+
+int	ft_count_lis_over(t_list *lst, int lis_max, int rank_max)
+{
+	int		count;
+	t_list	*cur;
+	t_list	*next;
+
+	count = 0;
+	cur = lst;
+	while (lis_max != rank_max && !cur->rank_max)
+	{
+		cur = cur->next;
+		if (cur->rank > lis_max)
+		{
+			++count;
+			next = cur->next;
+			if (lis_max < next->rank && next->rank < cur->rank && next != lst)
+				++count;
+			lis_max = cur->rank;
+		}
+	}
+	return (count);
+}
+
+int	ft_count_lis_below(t_list *lst, int lis_min)
+{
+	int		count;
+	t_list	*cur;
+	t_list	*prev;
+
+	count = 0;
+	cur = lst;
+	while (!cur->rank_max)
+	{
+		if (cur->rank < lis_min)
+		{
+			++count;
+			prev = cur->prev;
+			if (cur->rank < prev->rank && prev->rank < lis_min)
+			{
+				++count;
+				lis_min = cur->rank;
+				cur = prev->prev;
+				continue ;
+			}
+			lis_min = cur->rank;
+		}
+		cur = cur->prev;
+	}
+	return (count);
 }
