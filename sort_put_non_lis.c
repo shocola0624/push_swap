@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/14 19:52:43 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/14 20:23:40 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/17 14:05:59 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,14 +27,14 @@ void	ft_search_non_lis(t_list **a, t_list **b)
 	int	r_dir;
 	int	rank;
 
-	r_dir = ft_r_direction(*a, &rank);
+	r_dir = ft_r_direction_lis(*a, &rank);
 	if (r_dir > 0)
 		ft_rotate_pos(a, b, r_dir, rank);
 	else if (r_dir < 0)
 		ft_rotate_neg(a, b, r_dir, rank);
 }
 
-int	ft_r_direction(t_list *lst, int *rank)
+int	ft_r_direction_lis(t_list *lst, int *rank)
 {
 	int		count;
 	t_list	*cur;
@@ -50,11 +50,11 @@ int	ft_r_direction(t_list *lst, int *rank)
 			*rank = cur->rank;
 			return (count);
 		}
-		if (!cur_rev->lis)
-		{
-			*rank = cur_rev->rank;
-			return (-count);
-		}
+		// if (!cur_rev->lis)
+		// {
+		// 	*rank = cur_rev->rank;
+		// 	return (-count);
+		// }
 		++count;
 		cur = cur->next;
 		cur_rev = cur_rev->prev;

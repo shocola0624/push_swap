@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 15:04:09 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/15 10:09:54 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/17 16:10:32 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,9 +112,18 @@ int		ft_count_lis_below(t_list *lst, int lis_min);
 // sort put non lis
 void	ft_put_non_lis(t_list **a, t_list **b, int non_lis);
 void	ft_search_non_lis(t_list **a, t_list **b);
-int		ft_r_direction(t_list *lst, int *rank);
+int		ft_r_direction_lis(t_list *lst, int *rank);
 void	ft_rotate_pos(t_list **a, t_list **b, int r_dir, int rank);
 void	ft_rotate_neg(t_list **a, t_list **b, int r_dir, int rank);
+
+// sort take non lis
+void	ft_take_non_lis(t_list **a, t_list **b, int lis_len);
+void	ft_rotate_non_lis(t_list **a, t_list **b, int lis_len);
+
+int		ft_r_times_pos(t_list *a, t_list *b, int lis_len, int *r_dir);
+int		ft_r_times_neg(t_list *a, t_list *b, int lis_len, int *r_dir);
+int		ft_r_times(t_list *a, t_list *lst, int count);
+int		ft_r_direction_to_put(t_list *lst, int rank);
 
 // rotate sorted
 void	ft_rotate_sorted(t_list **lst);

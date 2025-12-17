@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 15:02:41 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/17 12:42:34 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/17 13:00:50 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,8 +75,8 @@ int	ft_ascending_len(t_list *lst, int rank_max)
 		cur = cur->next;
 		len++;
 	}
-	// len += ft_count_lis_over(cur, cur->rank, rank_max);
-	// len += ft_count_lis_below(lst->prev, lst->rank);
+	len += ft_count_lis_over(cur, cur->rank, rank_max);
+	len += ft_count_lis_below(lst->prev, lst->rank);
 	return (len);
 }
 
