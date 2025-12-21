@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/17 16:05:40 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/21 15:05:06 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/21 16:47:08 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,4 +99,3 @@ int	ft_r_direction_to_put(t_list *lst, int rank)
 	}
 	return (0);
 }
-

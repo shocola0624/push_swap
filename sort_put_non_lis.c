@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/14 19:52:43 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/17 14:05:59 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/21 16:29:26 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,11 +38,9 @@ int	ft_r_direction_lis(t_list *lst, int *rank)
 {
 	int		count;
 	t_list	*cur;
-	t_list	*cur_rev;
 
 	count = 0;
 	cur = lst;
-	cur_rev = lst;
 	while (cur)
 	{
 		if (!cur->lis)
@@ -50,14 +48,8 @@ int	ft_r_direction_lis(t_list *lst, int *rank)
 			*rank = cur->rank;
 			return (count);
 		}
-		// if (!cur_rev->lis)
-		// {
-		// 	*rank = cur_rev->rank;
-		// 	return (-count);
-		// }
 		++count;
 		cur = cur->next;
-		cur_rev = cur_rev->prev;
 	}
 	return (0);
 }
