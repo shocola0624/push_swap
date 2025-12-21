@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 15:10:51 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/13 16:29:21 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/21 11:03:11 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,13 +14,15 @@
 
 t_list	*ft_lst_proceed(t_list *lst, int n)
 {
-	int	i;
-
-	i = 0;
-	while (i < n)
+	while (n > 0)
 	{
 		lst = lst->next;
-		i++;
+		--n;
+	}
+	while (n < 0)
+	{
+		lst = lst->prev;
+		++n;
 	}
 	return (lst);
 }

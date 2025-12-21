@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 17:07:09 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/17 12:58:18 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/21 12:52:02 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,8 @@ void	ft_mark_lis_over(t_list **lst, int lis_max, int rank_max)
 		if (cur->rank > lis_max)
 		{
 			cur->lis = 1;
+			if (cur->rank_max)
+				return ;
 			next = cur->next;
 			if (lis_max < next->rank && next->rank < cur->rank)
 				next->lis = 1;
@@ -38,7 +40,7 @@ void	ft_mark_lis_below(t_list **lst, int lis_min)
 	t_list	*prev;
 
 	cur = *lst;
-	while (!cur->lis)
+	while (!cur->lis && !cur->rank_max)
 	{
 		if (cur->rank < lis_min)
 		{
@@ -71,6 +73,8 @@ int	ft_count_lis_over(t_list *lst, int lis_max, int rank_max)
 		if (cur->rank > lis_max)
 		{
 			++count;
+			if (cur->rank_max)
+				break ;
 			next = cur->next;
 			if (lis_max < next->rank && next->rank < cur->rank && next != lst)
 				++count;

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   sort_r_times.c                                     :+:      :+:    :+:   */
+/*   sort_take_non_lis2.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/17 16:05:40 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/17 16:06:33 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/21 12:21:01 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,9 +31,9 @@ int	ft_r_times_pos(t_list *a, t_list *b, int lis_len, int *r_dir)
 			*r_dir = count;
 		}
 		++count;
-		if (count >= r_times_min)
-			break ;
 		cur = cur->next;
+		if (cur == b || count >= r_times_min)
+			break ;
 	}
 	return (r_times_min);
 }
@@ -57,9 +57,9 @@ int	ft_r_times_neg(t_list *a, t_list *b, int lis_len, int *r_dir)
 			*r_dir = count;
 		}
 		++count;
-		if (count >= r_times_min)
-			break ;
 		cur = cur->prev;
+		if (cur == b || count >= r_times_min)
+			break ;
 	}
 	return (r_times_min);
 }

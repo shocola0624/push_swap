@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 15:04:09 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/17 16:10:32 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/21 11:27:34 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,7 +119,8 @@ void	ft_rotate_neg(t_list **a, t_list **b, int r_dir, int rank);
 // sort take non lis
 void	ft_take_non_lis(t_list **a, t_list **b, int lis_len);
 void	ft_rotate_non_lis(t_list **a, t_list **b, int lis_len);
-
+void	ft_rotate_non_lis_pos(t_list **a, t_list **b, int r_dir_b);
+void	ft_rotate_non_lis_neg(t_list **a, t_list **b, int r_dir_b);
 int		ft_r_times_pos(t_list *a, t_list *b, int lis_len, int *r_dir);
 int		ft_r_times_neg(t_list *a, t_list *b, int lis_len, int *r_dir);
 int		ft_r_times(t_list *a, t_list *lst, int count);
