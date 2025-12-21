@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/17 16:05:40 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/21 12:21:01 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/21 15:05:06 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ int	ft_r_times_neg(t_list *a, t_list *b, int lis_len, int *r_dir)
 		if (r_times_min > r_times_cur)
 		{
 			r_times_min = r_times_cur;
-			*r_dir = count;
+			*r_dir = -count;
 		}
 		++count;
 		cur = cur->prev;

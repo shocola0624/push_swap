@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 15:02:41 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/21 12:05:37 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/21 15:38:48 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ int	ft_ascending_len(t_list *lst, int rank_max)
 		cur = cur->next;
 		len++;
 	}
-	len += ft_count_lis_over(cur, cur->rank, rank_max);
+	// len += ft_count_lis_over(cur, cur->rank, rank_max);
 	// len += ft_count_lis_below(lst->prev, lst->rank);
 	return (len);
 }
@@ -89,6 +89,8 @@ bool	ft_is_swapped(t_list *lst2)
 	lst1 = lst2->prev;
 	lst3 = lst2->next;
 	lst4 = lst3->next;
+	if (lst1->swapped)
+		return (0);
 	if (!ft_is_rev(lst2))
 		return (0);
 	if (lst1->rank < lst3->rank && lst2->rank < lst4->rank)
@@ -107,6 +109,12 @@ void	ft_mark_lis(t_list **lst, int lis_min, int rank_max)
 	while (!ft_is_rev(cur) || ft_is_swapped(cur))
 	{
 		cur->lis = 1;
+		if (ft_is_swapped(cur))
+		{
+			cur->swapped = 1;
+			cur = cur->next;
+			cur->swapped = 1;
+		}
 		cur = cur->next;
 	}
 	cur->lis = 1;

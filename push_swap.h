@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 15:04:09 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/21 11:27:34 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/21 15:36:20 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ typedef struct s_list
 	int				num;
 	int				rank;
 	bool			lis;
+	bool			swapped;
 	bool			rank_max;
 	struct s_list	*prev;
 	struct s_list	*next;

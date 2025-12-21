@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 17:07:09 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/21 12:52:02 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/21 15:21:50 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,14 +67,14 @@ int	ft_count_lis_over(t_list *lst, int lis_max, int rank_max)
 
 	count = 0;
 	cur = lst;
-	while (lis_max != rank_max && !cur->rank_max)
+	while (lis_max != rank_max)
 	{
 		cur = cur->next;
 		if (cur->rank > lis_max)
 		{
 			++count;
 			if (cur->rank_max)
-				break ;
+				return (count);
 			next = cur->next;
 			if (lis_max < next->rank && next->rank < cur->rank && next != lst)
 				++count;
