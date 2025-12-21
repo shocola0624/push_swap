@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 15:02:41 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/21 15:38:48 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/21 16:24:06 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,13 +36,15 @@ int	ft_lis_len(t_list *lst, int size)
 void	ft_set_lis(t_list *lst, int size)
 {
 	int		len;
+	int		max_repeat;
 	int		max_len;
 	int		max_rank;
 	t_list	*cur;
 
 	max_len = 0;
+	max_repeat = size;
 	cur = lst;
-	while (cur)
+	while (cur && max_repeat > 0)
 	{
 		len = ft_ascending_len(cur, (size - 1));
 		if (max_len < len)
@@ -55,8 +57,7 @@ void	ft_set_lis(t_list *lst, int size)
 			break ;
 		while (ft_is_rev(cur) && cur != lst)
 			cur = cur->next;
-		if (cur == lst)
-			break ;
+		--max_repeat;
 	}
 	ft_mark_lis(&lst, max_rank, (size - 1));
 }
