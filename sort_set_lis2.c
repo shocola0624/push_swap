@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 17:07:09 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/21 15:21:50 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/21 16:32:05 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ void	ft_mark_lis_below(t_list **lst, int lis_min)
 	t_list	*prev;
 
 	cur = *lst;
-	while (!cur->lis && !cur->rank_max)
+	while (!cur->lis)
 	{
 		if (cur->rank < lis_min)
 		{
