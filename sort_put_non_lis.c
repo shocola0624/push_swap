@@ -6,14 +6,18 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/14 19:52:43 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/21 16:29:26 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/22 11:50:18 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	ft_put_non_lis(t_list **a, t_list **b, int non_lis)
+void	ft_put_non_lis(t_list **a, t_list **b, int non_lis, int size)
 {
+	int	b_num;
+	int	r_dir;
+
+	b_num = 0;
 	while (non_lis)
 	{
 		ft_search_non_lis(a, b);
