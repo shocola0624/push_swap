@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/10 15:08:31 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/22 11:11:03 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/22 12:19:26 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ void	ft_lis_sort(t_list **a, t_list **b, int size, int revs)
 	lis_len = ft_lis_len(*a, size);
 	if (lis_len == size)
 		return (ft_only_swap(a, revs), ft_rotate_sorted(a));
-	ft_put_non_lis(a, b, size - lis_len, size);
+	ft_put_non_lis(a, b, size - lis_len);
 	if (lis_len > 2)
 		ft_only_swap(a, ft_count_revs(*a));
 	ft_take_non_lis(a, b, lis_len);

@@ -6,18 +6,14 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/14 19:52:43 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/22 11:50:18 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/22 12:19:01 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	ft_put_non_lis(t_list **a, t_list **b, int non_lis, int size)
+void	ft_put_non_lis(t_list **a, t_list **b, int non_lis)
 {
-	int	b_num;
-	int	r_dir;
-
-	b_num = 0;
 	while (non_lis)
 	{
 		ft_search_non_lis(a, b);
@@ -42,9 +38,11 @@ int	ft_r_direction_lis(t_list *lst, int *rank)
 {
 	int		count;
 	t_list	*cur;
+	t_list	*cur_rev;
 
 	count = 0;
 	cur = lst;
+	cur_rev = lst;
 	while (cur)
 	{
 		if (!cur->lis)
@@ -54,6 +52,7 @@ int	ft_r_direction_lis(t_list *lst, int *rank)
 		}
 		++count;
 		cur = cur->next;
+		cur_rev = cur_rev->prev;
 	}
 	return (0);
 }

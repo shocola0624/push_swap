@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 15:04:09 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/22 11:11:20 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/22 12:20:41 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,16 +102,13 @@ bool	ft_is_swapped_lis(t_list *lst);
 // sort set lis
 int		ft_lis_len(t_list *lst, int size);
 void	ft_set_lis(t_list *lst, int size);
-int		ft_ascending_len(t_list *lst, int rank_max);
+int		ft_ascending_len(t_list *lst);
 bool	ft_is_swapped(t_list *lst2);
 void	ft_mark_lis(t_list **lst, int lis_min, int rank_max);
 void	ft_mark_lis_over(t_list **lst, int lis_max, int rank_max);
-void	ft_mark_lis_below(t_list **lst, int lis_min);
-int		ft_count_lis_over(t_list *lst, int lis_max, int rank_max);
-int		ft_count_lis_below(t_list *lst, int lis_min);
 
 // sort put non lis
-void	ft_put_non_lis(t_list **a, t_list **b, int non_lis, int size);
+void	ft_put_non_lis(t_list **a, t_list **b, int non_lis);
 void	ft_search_non_lis(t_list **a, t_list **b);
 int		ft_r_direction_lis(t_list *lst, int *rank);
 void	ft_rotate_pos(t_list **a, t_list **b, int r_dir, int rank);
