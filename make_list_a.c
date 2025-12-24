@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   make_list.c                                        :+:      :+:    :+:   */
+/*   make_list_a.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/09 18:05:31 by skotera           #+#    #+#             */
-/*   Updated: 2025/12/09 19:05:24 by skotera          ###   ########.fr       */
+/*   Updated: 2025/12/24 12:47:28 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,10 +44,12 @@ bool	ft_append_arg(t_list **a, char *arg)
 		ft_skip_space(&arg, &neg);
 		if (*arg < '\0' || ('\0' < *arg && *arg < '0') || '9' < *arg)
 			return (1);
+		if (*arg == '\0')
+			return (0);
 		while ('0' <= *arg && *arg <= '9')
 		{
 			n = n * 10 + *(arg++) - '0';
-			if (n > INT_MAX + neg)
+			if ((!neg && n > INT_MAX) || (neg && - n < INT_MIN))
 				return (1);
 		}
 		if (neg)
